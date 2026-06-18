@@ -2,6 +2,14 @@
 // dashboard.php
 session_start();
 
+if(!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true){
+    header('Location: login.php');
+    exit;
+}
+
+$bienvenu = "Bienvenu, " . $_SESSION['identifiant'];
+$deconnexion = "<a href='logout.php'>Déconnexion";
+
 
 ?>
 <!DOCTYPE html>
@@ -12,8 +20,8 @@ session_start();
     <title>dashboard</title>
 </head>
 <body>
-    <h2>Bienvenue, admin</h2>
-    <a href="logout.php">Deconnexion</a>
+    <h2><?php echo $bienvenu; ?></h2>
+    <?php echo $deconnexion; ?>
 
     
 </body>

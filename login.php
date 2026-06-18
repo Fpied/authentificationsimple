@@ -3,26 +3,28 @@
 // Démarrage de la session
 session_start();
 
+$_SESSION = [];
+
 $_SESSION['identifiant'] = "admin";
 $_SESSION['password'] = "azerty";
+
+$erreur = "";
 
 if(isset($_POST['identifiant']) && isset($_POST['password'])){
     if(!empty($_POST['identifiant']) && !empty($_POST['password'])){
         if($_POST['identifiant'] === "admin" && $_POST['password'] === "azerty"){
+            $_SESSION['loggedin'] = true;
             header("Location: dashboard.php");
             exit;
         }
         else{
-            header("Location: logout.php");
-            exit;
+            $erreur = "Nom d'utilisateur ou mot de passe incorrect";
         }
     } else {
-        header("Location: logout.php");
-        exit;
+        $erreur = "Nom d'utilisateur ou mot de passe incorrect";
     }
 }
 
-session_destroy();
 
 
 ?>
@@ -41,6 +43,7 @@ session_destroy();
         <input type="password" name="password">
         <button type="submit">Envoyé</button>
     </form>
+    <p style="color:red"><?php echo $erreur; ?></p>
     
 </body>
 </html>
