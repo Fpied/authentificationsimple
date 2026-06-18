@@ -7,6 +7,8 @@ if(!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true){
     exit;
 }
 
+ $date = $_SESSION["date"];
+
 $bienvenu = "Bienvenu, " . $_SESSION['identifiant'];
 $deconnexion = "<a href='logout.php'>Déconnexion";
 
@@ -20,6 +22,7 @@ $deconnexion = "<a href='logout.php'>Déconnexion";
     <title>dashboard</title>
 </head>
 <body>
+    <p><?php echo $date; ?></p>
     <h2><?php echo $bienvenu; ?></h2>
     <?php echo $deconnexion; ?>
 

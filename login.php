@@ -8,12 +8,14 @@ $_SESSION = [];
 $_SESSION['identifiant'] = "admin";
 $_SESSION['password'] = "azerty";
 
+
 $erreur = "";
 
 if(isset($_POST['identifiant']) && isset($_POST['password'])){
     if(!empty($_POST['identifiant']) && !empty($_POST['password'])){
         if($_POST['identifiant'] === "admin" && $_POST['password'] === "azerty"){
             $_SESSION['loggedin'] = true;
+            $_SESSION["date"] = date("d/m/Y H:i:s");
             header("Location: dashboard.php");
             exit;
         }
